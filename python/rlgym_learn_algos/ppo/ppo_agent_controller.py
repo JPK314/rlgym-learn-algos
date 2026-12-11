@@ -68,6 +68,7 @@ class PPOAgentControllerConfigModel(
     timesteps_per_iteration: int = 50000
     save_every_ts: int = 1_000_000
     run_suffix: str = Field(default_factory=lambda: f"-{time.time_ns()}")
+    checkpoint_id_supplier: Callable[[], str] = lambda: str(time.time_ns())
     checkpoint_load_folder: str | None = None
     n_checkpoints_to_keep: int = 5
     random_seed: int = 123
@@ -572,7 +573,7 @@ class PPOAgentController(
         print(f"Saving checkpoint {self.cumulative_timesteps}...")
 
         checkpoint_save_folder = os.path.join(
-            self.checkpoints_save_folder, str(time.time_ns())
+            self.checkpoints_save_folder, self.config.subcontroller_config.checkpoint_id_supplier(),
         )
         os.makedirs(checkpoint_save_folder, exist_ok=True)
         self.learner.save_checkpoint(
