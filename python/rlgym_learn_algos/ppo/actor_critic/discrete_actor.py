@@ -77,9 +77,7 @@ class DiscreteFF(Actor[AgentID, np.ndarray, np.ndarray]):
         action = torch.multinomial(probs, 1, True)
         log_prob: torch.Tensor = torch.log(probs).gather(-1, action)
 
-        return action.cpu().numpy(), log_prob.squeeze().to(
-            device="cpu", non_blocking=True
-        )
+        return action.cpu().numpy(), log_prob.squeeze().cpu()
 
     @override
     def get_backprop_data(
