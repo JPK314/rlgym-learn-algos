@@ -170,6 +170,7 @@ class ExperienceBuffer(
                 seed=config.seed,
                 dtype=config.dtype,
                 device=config.experience_buffer_config.device,
+                checkpoint_load_folder=config.checkpoint_load_folder,
             )
         )
         self.log_probs = TensorCircularBuffer(

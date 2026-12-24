@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-24
+
+### Changed
+
+- `GAETrajectoryProcessorPurePython` now properly loads config. (Thanks to first-time contributor amsam0 for this!)
+- Fixed loading `TrajectoryProcessor` instances via `ExperienceBuffer`'s load method.
+- Fixed lob prob desynchronization issue by removing its asynchronous transfer to begin with.
+
 ## [0.4.2] - 2026-09-05
 
 ### Changed
